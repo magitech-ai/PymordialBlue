@@ -34,7 +34,7 @@ class BluestacksDevice(PymordialEmulatorDevice):
     """
 
     name: str = "bluestacks"
-    version: str = "0.1.0"
+    version: str = "0.1.1"
 
     def __init__(
         self,

@@ -49,7 +49,7 @@ bluestacks:
   default_process_kill_timeout: 10
   default_load_wait_time: 1
   default_load_timeout: 60
-  default_ui_load_wait_time: 10
+  default_ui_load_wait_time: 15
   hd_player_exe: "HD-Player.exe"
   window_title: "Bluestacks App Player"
   ui:

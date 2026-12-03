@@ -16,7 +16,7 @@ def test_deep_merge():
 
 
 @patch("pymordialblue.utils.configs._DEFAULT_CONFIG_PATH")
-@patch("pymordialblue.utils.configs._USER_CONFIG_PATH")
+@patch("pymordialblue.utils.configs._user_config_path")
 @patch("yaml.safe_load")
 @patch("builtins.open", new_callable=mock_open, read_data="key: value")
 def test_load_config(mock_file, mock_yaml, mock_user_path, mock_default_path):
@@ -27,12 +27,13 @@ def test_load_config(mock_file, mock_yaml, mock_user_path, mock_default_path):
     configs._CONFIG = None
 
     mock_default_path.exists.return_value = True
-    mock_user_path.exists.return_value = False
+    mock_user_path.return_value.exists.return_value = False
     mock_yaml.side_effect = [
         {
             "adb": {"commands": {}},
             "bluestacks": {"ui": {"assets": {}}},
             "ui": {},
+            "controller": {},
             "extract_strategy": {},
             "setup": {},
             "key": "default",
@@ -42,11 +43,11 @@ def test_load_config(mock_file, mock_yaml, mock_user_path, mock_default_path):
     config = get_config()
     assert config["key"] == "default"
     assert mock_default_path.exists.called
-    assert mock_user_path.exists.called  # It is called to check existence
+    assert mock_user_path.called  # It is called to resolve the override path
 
 
 @patch("pymordialblue.utils.configs._DEFAULT_CONFIG_PATH")
-@patch("pymordialblue.utils.configs._USER_CONFIG_PATH")
+@patch("pymordialblue.utils.configs._user_config_path")
 @patch("yaml.safe_load")
 @patch("builtins.open", new_callable=mock_open)
 def test_load_config_with_override(
@@ -58,7 +59,7 @@ def test_load_config_with_override(
     configs._CONFIG = None
 
     mock_default_path.exists.return_value = True
-    mock_user_path.exists.return_value = True
+    mock_user_path.return_value.exists.return_value = True
 
     # First call for default, second for user
     mock_yaml.side_effect = [
@@ -66,6 +67,7 @@ def test_load_config_with_override(
             "adb": {"commands": {}},
             "bluestacks": {"ui": {"assets": {}}},
             "ui": {},
+            "controller": {},
             "extract_strategy": {},
             "setup": {},
             "key": "default",
@@ -90,3 +92,23 @@ def test_validate_config_error():
         _validate_config(
             {"adb": {}, "bluestacks": {}, "ui": {}, "extract_strategy": {}, "setup": {}}
         )
+
+
+def test_user_override_resolved_from_cwd(tmp_path, monkeypatch):
+    """The override file is discovered in the working directory.
+
+    Regression pin: the override path used to be derived from the installed
+    package location, so wheel installs looked for pymordialblue_configs.yaml
+    inside site-packages instead of the caller's project root.
+    """
+    from pymordialblue.utils import configs
+
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "pymordialblue_configs.yaml").write_text(
+        "bluestacks:\n  window_title: CWD-TEST\n"
+    )
+    configs._CONFIG = None  # bypass the cache
+    cfg = configs.get_config()
+    assert cfg["bluestacks"]["window_title"] == "CWD-TEST"
+    # package defaults survive the merge
+    assert cfg["bluestacks"]["default_load_timeout"] == 60
