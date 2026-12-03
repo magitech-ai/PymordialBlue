@@ -42,12 +42,7 @@ Read it as in **Read an issue** above.
 
 Used by `/wayfinder`. The **map** is a single issue with **child** issues as tickets.
 
-- **Labels are created lazily.** Wayfinder labels are not pre-created in every
-  repo. Before creating the map or a ticket, check that the label exists and
-  create only the ones you need, e.g. `gh label create "wayfinder:map" --color
-  5319E7 --description "Wayfinder effort map"` and likewise for each
-  `wayfinder:<type>` you actually use. Creating all five in every repo is
-  unnecessary state.
+- **Labels are created lazily.** Wayfinder labels are not pre-created in every repo. Before creating the map or a ticket, check that the label exists and create only the ones you need, e.g. `gh label create "wayfinder:map" --color 5319E7 --description "Wayfinder effort map"` and likewise for each `wayfinder:<type>` you actually use. Creating all five in every repo is unnecessary state.
 - **Map**: a single issue labelled `wayfinder:map`, holding the Notes / Decisions-so-far / Fog body. `gh issue create --label wayfinder:map`.
 - **Child ticket**: an issue linked to the map as a GitHub sub-issue (see **Make an issue a sub-issue of a parent**). Where sub-issues aren't enabled, add the child to a task list in the map body and put `Part of #<map>` at the top of the child body. Labels: `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`). Once claimed, the ticket is assigned to the driving dev.
 - **Blocking**: see **Blocking** under Conventions.
