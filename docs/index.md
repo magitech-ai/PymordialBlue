@@ -32,7 +32,7 @@ Built on a foundation of **State Machines**, PymordialBlue prevents common autom
 
 ```bash
 # Clone the repository
-git clone https://github.com/IAmNo1Special/PymordialBlue.git
+git clone https://github.com/magitech-ai/PymordialBlue.git
 cd PymordialBlue
 
 # Sync environment
@@ -43,4 +43,4 @@ uv sync
 
 *   [**Getting Started**](user_guide/getting_started.md): Installation and first steps.
 *   [**Architecture**](user_guide/core_concepts.md): Understand how the Controller, Devices, and Plugins work together.
-*   [**Controller API**](reference/controller.md): Full reference for the main `PymordialBluestacksController`.
+*   [**Controller API**](reference/controller.md): Full reference for the main `BluestacksController`.

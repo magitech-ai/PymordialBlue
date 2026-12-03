@@ -20,7 +20,7 @@ We recommend using `uv` for dependency management.
 
 1.  **Clone the Repository**
     ```bash
-    git clone https://github.com/IAmNo1Special/PymordialBlue.git
+    git clone https://github.com/magitech-ai/PymordialBlue.git
     cd PymordialBlue
     ```
 

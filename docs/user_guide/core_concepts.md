@@ -1,24 +1,24 @@
 # Core Concepts
 
-## PymordialBluestacksController
+## BluestacksController
 
-The `PymordialBluestacksController` (`src/pymordialblue/bluestacks_controller.py`) is the main entry point for using the library. It follows the Facade pattern, orchestrating interactions between the ADB bridge, the Emulator process, and the UI recognition system.
+The `BluestacksController` (`src/pymordialblue/bluestacks_controller.py`) is the main entry point for using the library. It follows the Facade pattern, orchestrating interactions between the ADB bridge, the Emulator process, and the UI recognition system.
 
 ### Initialization
 
 ```python
-from pymordialblue.bluestacks_controller import PymordialBluestacksController
+from pymordialblue.bluestacks_controller import BluestacksController
 
 # Initialize with defaults (loads from config)
-controller = PymordialBluestacksController()
+controller = BluestacksController()
 
 # Initialize with overrides
-controller = PymordialBluestacksController(adb_host="127.0.0.1", adb_port=5555)
+controller = BluestacksController(adb_host="127.0.0.1", adb_port=5555)
 ```
 
 The controller initializes three main sub-components, accessible as attributes:
 1.  **`controller.adb`** (`AdbDevice`): For sending shell commands and streaming video.
-2.  **`controller.bluestacks`** (`PymordialBluestacksDevice`): For managing the emulator window/process.
+2.  **`controller.bluestacks`** (`BluestacksDevice`): For managing the emulator window/process.
 3.  **`controller.ui`** (`AndroidUiDevice`): For finding images and text on screen.
 
 ### Common Operations
@@ -66,7 +66,7 @@ class MyGame(AndroidApp):
 
 # Register with controller
 game = MyGame()
-controller = PymordialBluestacksController(apps=[game])
+controller = BluestacksController(apps=[game])
 
 # Open the app
 # The controller will launch 'com.example.mygame' and wait for 'MAIN_MENU_LOGO' to appear.
