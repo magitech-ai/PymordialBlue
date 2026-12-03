@@ -1,6 +1,6 @@
 # BlueStacks Device
 
-The `PymordialBluestacksDevice` class (`src/pymordialblue/devices/bluestacks_device.py`) manages the lifecycle of the actual emulator process running on Windows.
+The `BluestacksDevice` class (`src/pymordialblue/devices/bluestacks_device.py`) manages the lifecycle of the actual emulator process running on Windows.
 
 ## Filepath Detection
 
@@ -25,7 +25,7 @@ The device implements a state machine (`CLOSED` -> `LOADING` -> `READY`).
 *   `ref_window_size`: A property `(width, height)` representing the reference resolution. This is initialized from the `bluestacks.default_resolution` config. PymordialBlue uses this to scale coordinates if the actual window size differs (though best practice is to set the emulator to the reference resolution).
 
 ```python
-bs = PymordialBluestacksDevice(adb_bridge_device=adb)
+bs = BluestacksDevice(adb_bridge_device=adb)
 bs.open()
 
 if bs.is_ready():

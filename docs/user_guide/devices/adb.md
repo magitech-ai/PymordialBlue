@@ -47,9 +47,9 @@ Unique to PymordialBlue is its high-performance streaming capability. Instead of
 
 ```python
 # Start the background stream
-if adb.start_stream():
-    # Access the latest frame (numpy array) at any time
-    frame = adb.get_latest_frame()
+adb.start_stream()
+# Access the latest frame (numpy array) at any time
+frame = adb.get_latest_frame()
     
     # ... process frame ...
     

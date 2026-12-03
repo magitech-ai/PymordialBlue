@@ -1,8 +1,8 @@
 site_name: PymordialBlue
-site_description: The universal python automation framework.
-site_url: https://github.com/IAmNo1Special/PymordialBlue
-repo_url: https://github.com/IAmNo1Special/PymordialBlue
-repo_name: IAmNo1Special/PymordialBlue
+site_description: Advanced Android automation for BlueStacks, built on the Pymordial framework.
+site_url: https://github.com/magitech-ai/PymordialBlue
+repo_url: https://github.com/magitech-ai/PymordialBlue
+repo_name: magitech-ai/PymordialBlue
 
 theme:
   name: material

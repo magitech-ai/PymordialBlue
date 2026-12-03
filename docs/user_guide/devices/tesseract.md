@@ -1,6 +1,6 @@
 # Tesseract Device
 
-The `PymordialTesseractDevice` (`src/pymordialblue/devices/tesseract_device.py`) implements the OCR capability using the local Tesseract binary.
+The `TesseractDevice` (`src/pymordialblue/devices/tesseract_device.py`) implements the OCR capability using the local Tesseract binary.
 
 ## Setup
 
