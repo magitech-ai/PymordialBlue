@@ -10,13 +10,19 @@ from typing import TypedDict
 import yaml
 
 # Paths
-_PROJECT_ROOT = Path(__file__).resolve().parents[3]  # f:\Pymordial
 _PACKAGE_ROOT = Path(__file__).resolve().parents[1]  # src/pymordialblue
 # Package defaults (tracked in git)
 _DEFAULT_CONFIG_PATH = _PACKAGE_ROOT / "configs.yaml"
 
-# User overrides (gitignored, optional)
-_USER_CONFIG_PATH = _PROJECT_ROOT / "pymordialblue_configs.yaml"
+
+def _user_config_path() -> Path:
+    """Resolves the optional user override file against the working directory.
+
+    Resolved at load time (not import time) so wheel installs discover the
+    caller's project root instead of site-packages.
+    """
+    return Path.cwd() / "pymordialblue_configs.yaml"
+
 
 _CONFIG = None
 
@@ -48,15 +54,16 @@ class AdbCommandsConfig(TypedDict):
     text: str
     keyevent: str
     monkey: str
+    timeout: int
+    read_timeout: int
+    transport_timeout: int
 
 
 class AdbConfig(TypedDict):
-    default_ip: str
+    default_host: str
     default_port: int
     default_max_retries: int
     default_wait_time: int
-    default_timeout: int
-    process_wait_timeout: int
     app_start_timeout: int
     stream: AdbStreamConfig
     monkey_verbosity: int
@@ -65,17 +72,31 @@ class AdbConfig(TypedDict):
     commands: AdbCommandsConfig
 
 
+class BluestacksUiAssetsConfig(TypedDict):
+    store_search_input: str
+    store_button: str
+
+
+class BluestacksUiConfig(TypedDict):
+    store_search_input_label: str
+    store_search_text: str
+    store_button_label: str
+    assets: BluestacksUiAssetsConfig
+
+
 class BluestacksConfig(TypedDict):
     default_resolution: list[int]
     default_open_app_max_retries: int
     default_open_app_wait_time: int
     default_open_app_timeout: int
     default_transport_timeout_s: float
+    default_process_kill_timeout: int
     default_load_timeout: int
     default_load_wait_time: int
     default_ui_load_wait_time: int
     hd_player_exe: str
     window_title: str
+    ui: BluestacksUiConfig
 
 
 class VisionConfig(TypedDict):
@@ -159,6 +180,7 @@ class BlueConfig(TypedDict):
     adb: AdbConfig
     bluestacks: BluestacksConfig
     ui: VisionConfig
+    controller: ControllerConfig
     extract_strategy: ExtractStrategyConfig
     setup: SetupConfig
 
@@ -212,8 +234,8 @@ def _load_config() -> BlueConfig:
         config = yaml.safe_load(f) or {}
 
     # Merge user overrides if present
-    if _USER_CONFIG_PATH.exists():
-        with open(_USER_CONFIG_PATH, encoding="utf-8") as f:
+    if _user_config_path().exists():
+        with open(_user_config_path(), encoding="utf-8") as f:
             user_config = yaml.safe_load(f) or {}
             _deep_merge(config, user_config)
 
